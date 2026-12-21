@@ -3,18 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173b32">
-  <title>冬日交換計畫｜聖誕抽籤</title>
+  <meta name="theme-color" content="#12604b">
+  <title>心臟聖誕變裝計畫！</title>
   <style>
     :root {
       color-scheme: light;
-      --pine: #173b32;
-      --pine-light: #285447;
-      --berry: #a53d4c;
-      --cream: #fffaf0;
-      --gold: #d7ad62;
-      --ink: #26332d;
-      --muted: #6f7a72;
+      --pine: #12604b;
+      --berry: #df3b48;
+      --cream: #fff9e9;
+      --gold: #ffd269;
+      --ink: #26352e;
+      --muted: #66776c;
     }
 
     * { box-sizing: border-box; }
@@ -22,93 +21,124 @@
     body {
       min-height: 100vh;
       margin: 0;
-      padding: 48px 20px;
+      padding: 42px 20px;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 12% 8%, #ffffffa8 0 2px, transparent 3px),
-        radial-gradient(ellipse at 82% 18%, #ffffffa8 0 2px, transparent 3px),
-        linear-gradient(145deg, #173b32, #285447 58%, #1c4438);
-      background-size: 90px 90px, 130px 130px, auto;
+        radial-gradient(circle at 15% 20%, #ffffffaa 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 60%, #ffd26999 0 3px, transparent 4px),
+        repeating-linear-gradient(135deg, #12604b, #12604b 24px, #155842 24px, #155842 48px);
+      background-size: 88px 88px, 130px 130px, auto;
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     }
 
     .page { width: min(100%, 680px); margin: 0 auto; }
-    .brand { margin: 0 0 10px; color: #e8d4a9; text-align: center; letter-spacing: .18em; font-size: .78rem; }
-    h1 { margin: 0; color: var(--cream); text-align: center; font-family: Georgia, serif; font-size: clamp(2.2rem, 8vw, 3.7rem); font-weight: 500; letter-spacing: .04em; }
-    .subtitle { margin: 12px 0 30px; color: #e8eee8; text-align: center; line-height: 1.8; }
-    .card { padding: clamp(24px, 6vw, 44px); border: 1px solid #e8d4a977; border-radius: 22px; background: var(--cream); box-shadow: 0 22px 65px #0e211b66; }
-    h2 { margin: 0 0 12px; color: var(--pine); font-size: 1.35rem; }
+    .brand { display: table; margin: 0 auto 15px; padding: 6px 14px; border: 2px solid #ffd269; border-radius: 100px; color: #fff4c9; font-size: .74rem; font-weight: 900; letter-spacing: .16em; }
+    h1 { margin: 0; color: #fff9e9; text-align: center; font-size: clamp(2rem, 7.5vw, 3.6rem); font-weight: 900; letter-spacing: .02em; line-height: 1.25; text-shadow: 3px 4px 0 #a52234; }
+    .subtitle { margin: 14px 0 27px; color: #fff4d8; text-align: center; font-weight: 700; line-height: 1.8; }
+    .card { position: relative; overflow: hidden; padding: clamp(24px, 6vw, 44px); border: 3px solid #ffd269; border-radius: 24px; background: var(--cream); box-shadow: 0 10px 0 #0b4938, 0 22px 50px #082a2155; }
+    h2 { margin: 0 0 12px; color: var(--pine); font-size: 1.35rem; font-weight: 900; }
     p { line-height: 1.75; }
     .intro { margin: 0 0 22px; color: var(--muted); }
     label { display: block; margin-bottom: 8px; color: var(--pine); font-weight: 700; }
-    textarea { display: block; width: 100%; min-height: 154px; padding: 14px 16px; border: 1px solid #cbd4cb; border-radius: 12px; background: #fffefa; color: var(--ink); font: inherit; line-height: 1.8; resize: vertical; }
-    textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid #d7ad62; outline-offset: 3px; }
+    textarea { display: block; width: 100%; min-height: 154px; padding: 14px 16px; border: 2px solid #bed3c4; border-radius: 12px; background: #fffefa; color: var(--ink); font: inherit; line-height: 1.8; resize: vertical; }
+    textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid #e19b00; outline-offset: 3px; }
     .hint { margin: 8px 0 20px; color: var(--muted); font-size: .9rem; }
-    button { border: 0; border-radius: 10px; cursor: pointer; font: inherit; font-weight: 700; }
-    .primary { width: 100%; padding: 14px 20px; color: white; background: var(--berry); transition: background .2s, transform .2s; }
-    .primary:hover { background: #87303d; transform: translateY(-1px); }
+    button { border: 0; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 900; }
+    button:disabled { cursor: wait; }
+    .primary { width: 100%; padding: 16px 20px; color: white; background: var(--berry); box-shadow: 0 5px 0 #a32837; transition: background .2s, transform .2s, box-shadow .2s; }
+    .primary:hover:not(:disabled) { background: #ed4d59; transform: translateY(-2px); box-shadow: 0 7px 0 #a32837; }
+    .primary:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #a32837; }
     .status { min-height: 1.5em; margin: 12px 0 0; color: var(--berry); font-size: .92rem; }
-    .links { display: grid; gap: 12px; margin-top: 24px; }
-    .link-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px; border: 1px solid #e4e6dc; border-radius: 12px; background: #fffefa; }
+    .links { display: grid; gap: 10px; margin-top: 20px; }
+    .link-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px; border: 2px dashed #cfe1d1; border-radius: 12px; background: #fffefa; }
     .link-name { color: var(--pine); font-weight: 700; }
     .link-note { margin-top: 4px; color: var(--muted); font-size: .88rem; }
-    .copy { padding: 9px 13px; color: var(--pine); background: #e8eee8; white-space: nowrap; }
-    .copy:hover { background: #d9e5dc; }
-    .share-warning { margin: 18px 0 0; padding: 12px 14px; border-left: 3px solid var(--gold); background: #f7f0df; color: #5a503d; font-size: .9rem; }
-    .result-head { margin: 0 0 24px; color: var(--muted); text-align: center; }
-    .result-name { margin: 0 0 28px; color: var(--pine); text-align: center; font-size: clamp(2rem, 8vw, 3rem); }
-    .result-box { padding: 20px; border-radius: 14px; background: #f1f4ed; }
+    .copy { padding: 9px 13px; color: var(--pine); background: #dcefe1; white-space: nowrap; }
+    .copy:hover { background: #c8e7d0; }
+    .share-warning { margin: 18px 0 0; padding: 12px 14px; border-left: 4px solid #e5a817; border-radius: 4px; background: #fff0c7; color: #624f25; font-size: .9rem; }
+    .result-head { margin: 0; color: var(--berry); text-align: center; font-size: .85rem; font-weight: 900; letter-spacing: .1em; }
+    .result-name { margin: 8px 0 0; color: var(--pine); text-align: center; font-size: clamp(1.8rem, 7vw, 2.6rem); }
+    .draw-intro { margin: 8px 0 0; color: var(--muted); text-align: center; }
+    .ticket { position: relative; display: grid; place-items: center; width: min(100%, 260px); min-height: 180px; margin: 28px auto; padding: 22px; border: 3px dashed #fff3cc; border-radius: 18px; color: white; background: var(--berry); box-shadow: 0 8px 0 #a32837; text-align: center; transform: rotate(-3deg); }
+    .ticket-icon { display: block; font-size: 3.6rem; line-height: 1.2; }
+    .ticket-label { display: block; margin-top: 8px; font-size: .85rem; font-weight: 900; letter-spacing: .14em; }
+    .ticket.is-shaking { animation: shake .18s ease-in-out infinite alternate; }
+    .draw-status { min-height: 1.75em; margin: 16px 0 0; color: var(--berry); text-align: center; font-weight: 700; }
+    .results { margin-top: 26px; animation: pop-in .5s both; }
+    .result-box { padding: 20px; border: 2px solid #d7eadb; border-radius: 14px; background: #edf8ed; }
     .result-box + .result-box { margin-top: 14px; }
-    .result-label { margin: 0 0 6px; color: var(--muted); font-size: .92rem; }
-    .result-value { margin: 0; color: var(--pine); font-size: 1.4rem; font-weight: 800; }
+    .result-box:nth-child(2) { border-color: #ffe2aa; background: #fff2d6; }
+    .result-label { margin: 0 0 6px; color: #52665a; font-size: .92rem; }
+    .result-value { margin: 0; color: var(--pine); font-size: 1.65rem; font-weight: 900; overflow-wrap: anywhere; }
     .color-line { display: flex; align-items: center; gap: 12px; }
-    .color-dot { width: 24px; height: 24px; border: 2px solid #00000017; border-radius: 50%; box-shadow: 0 2px 6px #00000020; }
-    .result-foot { margin: 24px 0 0; color: var(--muted); text-align: center; font-size: .92rem; }
-    .footer { margin-top: 24px; color: #e8eee8; text-align: center; font-size: .85rem; }
+    .color-dot { width: 26px; height: 26px; border: 2px solid #00000027; border-radius: 50%; box-shadow: 0 2px 6px #00000020; }
+    .result-foot { margin: 22px 0 0; color: var(--muted); text-align: center; font-size: .92rem; }
+    .footer { margin-top: 28px; color: #e2f2e3; text-align: center; font-size: .85rem; font-weight: 700; }
     [hidden] { display: none !important; }
 
+    @keyframes shake {
+      from { transform: rotate(-6deg) translateX(-4px); }
+      to { transform: rotate(6deg) translateX(4px); }
+    }
+    @keyframes pop-in {
+      from { opacity: 0; transform: translateY(16px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
     @media (max-width: 480px) {
       body { padding: 34px 14px; }
       .link-row { grid-template-columns: 1fr; }
       .copy { width: 100%; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
   <main class="page">
-    <p class="brand">A LITTLE HOLIDAY SURPRISE</p>
-    <h1>冬日交換計畫</h1>
-    <p class="subtitle">一份穿搭心意，一抹專屬色彩。<br>讓今年的聖誕節多一點驚喜。</p>
+    <p class="brand">CHRISTMAS PARTY TIME</p>
+    <h1>心臟聖誕變裝計畫！</h1>
+    <p class="subtitle">今年的穿搭，交給命運和朋友！<br>準備好迎接你的聖誕任務了嗎？</p>
 
     <section class="card" id="organizer-view">
-      <h2>主辦人｜產生專屬抽籤連結</h2>
-      <p class="intro">輸入 7 位朋友的名字，抽出每人要準備衣服的對象，以及送給大家的禮物顏色。名字只會在你的瀏覽器裡處理，不會上傳。</p>
+      <h2>🎅 主辦人集合！</h2>
+      <p class="intro">輸入 7 位朋友的名字，幫大家抽出變裝對象和禮物顏色，再把專屬連結私訊出去！名字只在你的瀏覽器裡處理，不會上傳。</p>
       <label for="names">朋友名單（每行一個名字）</label>
       <textarea id="names" autocomplete="off" placeholder="例如：&#10;小安&#10;小美&#10;小明&#10;..."></textarea>
       <p class="hint">衣服對象不會抽到自己；紅、黃、綠、藍、紫、黑、白各一人。</p>
-      <button class="primary" id="draw-button" type="button">抽籤並產生 7 個專屬連結</button>
+      <button class="primary" id="draw-button" type="button">🎲 開抽！產生 7 個專屬連結</button>
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <div class="links" id="links" aria-live="polite"></div>
       <p class="share-warning" id="share-warning" hidden>請把每個人的連結私訊給本人，不要貼在群組。任何拿到連結的人都能查看該結果。</p>
     </section>
 
     <section class="card" id="result-view" hidden>
-      <p class="result-head">這是你的專屬聖誕抽籤結果</p>
+      <p class="result-head">✦ 專屬聖誕任務 ✦</p>
       <h2 class="result-name" id="result-name"></h2>
-      <div class="result-box">
-        <p class="result-label">請幫這位朋友準備一套衣服</p>
-        <p class="result-value" id="outfit-name"></p>
-      </div>
-      <div class="result-box">
-        <p class="result-label">請準備這個顏色的禮物給每一位朋友</p>
-        <div class="color-line">
-          <span class="color-dot" id="color-dot" aria-hidden="true"></span>
-          <p class="result-value" id="color-name"></p>
+      <div id="draw-area">
+        <p class="draw-intro">你的變裝任務已經裝進籤筒，準備好了嗎？</p>
+        <div class="ticket" id="ticket" aria-hidden="true">
+          <div><span class="ticket-icon">🎁</span><span class="ticket-label">YOUR LUCKY DRAW</span></div>
         </div>
+        <button class="primary" id="reveal-button" type="button">✨ 抽出我的聖誕任務！</button>
+        <p class="draw-status" id="draw-status" role="status" aria-live="polite"></p>
       </div>
-      <p class="result-foot">噓——把驚喜留到聖誕節！</p>
+      <div class="results" id="results" aria-live="polite" hidden>
+        <div class="result-box">
+          <p class="result-label">👗 你要幫這位朋友準備一套衣服</p>
+          <p class="result-value" id="outfit-name"></p>
+        </div>
+        <div class="result-box">
+          <p class="result-label">🎁 用這個顏色準備禮物給每一位朋友</p>
+          <div class="color-line">
+            <span class="color-dot" id="color-dot" aria-hidden="true"></span>
+            <p class="result-value" id="color-name"></p>
+          </div>
+        </div>
+        <p class="result-foot">任務收到！記得保密，聖誕節見真章 🎄</p>
+      </div>
     </section>
-    <p class="footer">聖誕快樂，願交換的心意剛剛好。</p>
+    <p class="footer">MERRY CHRISTMAS &amp; GOOD LUCK！</p>
   </main>
 
   <script>
@@ -167,9 +197,9 @@
     function showResult(token) {
       try {
         const result = decodeResult(token);
+        if (!result || typeof result !== "object") throw new Error("Invalid result");
         const color = palette.find(item => item.name === result.color);
         if (
-          !result ||
           typeof result.name !== "string" ||
           typeof result.outfit !== "string" ||
           !color
@@ -187,6 +217,18 @@
         document.getElementById("status").textContent = "這個連結似乎不完整，請向主辦人索取正確的專屬連結。";
       }
     }
+
+    document.getElementById("reveal-button").addEventListener("click", event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      document.getElementById("ticket").classList.add("is-shaking");
+      document.getElementById("draw-status").textContent = "籤筒搖啊搖...你的任務即將揭曉！";
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => {
+        document.getElementById("draw-area").hidden = true;
+        document.getElementById("results").hidden = false;
+      }, reducedMotion ? 0 : 1600);
+    });
 
     function createLinks() {
       const status = document.getElementById("status");
