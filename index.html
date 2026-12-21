@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b32">
+  <title>冬日交換計畫｜聖誕抽籤</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --pine: #173b32;
+      --pine-light: #285447;
+      --berry: #a53d4c;
+      --cream: #fffaf0;
+      --gold: #d7ad62;
+      --ink: #26332d;
+      --muted: #6f7a72;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 8%, #ffffffa8 0 2px, transparent 3px),
+        radial-gradient(ellipse at 82% 18%, #ffffffa8 0 2px, transparent 3px),
+        linear-gradient(145deg, #173b32, #285447 58%, #1c4438);
+      background-size: 90px 90px, 130px 130px, auto;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    .page { width: min(100%, 680px); margin: 0 auto; }
+    .brand { margin: 0 0 10px; color: #e8d4a9; text-align: center; letter-spacing: .18em; font-size: .78rem; }
+    h1 { margin: 0; color: var(--cream); text-align: center; font-family: Georgia, serif; font-size: clamp(2.2rem, 8vw, 3.7rem); font-weight: 500; letter-spacing: .04em; }
+    .subtitle { margin: 12px 0 30px; color: #e8eee8; text-align: center; line-height: 1.8; }
+    .card { padding: clamp(24px, 6vw, 44px); border: 1px solid #e8d4a977; border-radius: 22px; background: var(--cream); box-shadow: 0 22px 65px #0e211b66; }
+    h2 { margin: 0 0 12px; color: var(--pine); font-size: 1.35rem; }
+    p { line-height: 1.75; }
+    .intro { margin: 0 0 22px; color: var(--muted); }
+    label { display: block; margin-bottom: 8px; color: var(--pine); font-weight: 700; }
+    textarea { display: block; width: 100%; min-height: 154px; padding: 14px 16px; border: 1px solid #cbd4cb; border-radius: 12px; background: #fffefa; color: var(--ink); font: inherit; line-height: 1.8; resize: vertical; }
+    textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid #d7ad62; outline-offset: 3px; }
+    .hint { margin: 8px 0 20px; color: var(--muted); font-size: .9rem; }
+    button { border: 0; border-radius: 10px; cursor: pointer; font: inherit; font-weight: 700; }
+    .primary { width: 100%; padding: 14px 20px; color: white; background: var(--berry); transition: background .2s, transform .2s; }
+    .primary:hover { background: #87303d; transform: translateY(-1px); }
+    .status { min-height: 1.5em; margin: 12px 0 0; color: var(--berry); font-size: .92rem; }
+    .links { display: grid; gap: 12px; margin-top: 24px; }
+    .link-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px; border: 1px solid #e4e6dc; border-radius: 12px; background: #fffefa; }
+    .link-name { color: var(--pine); font-weight: 700; }
+    .link-note { margin-top: 4px; color: var(--muted); font-size: .88rem; }
+    .copy { padding: 9px 13px; color: var(--pine); background: #e8eee8; white-space: nowrap; }
+    .copy:hover { background: #d9e5dc; }
+    .share-warning { margin: 18px 0 0; padding: 12px 14px; border-left: 3px solid var(--gold); background: #f7f0df; color: #5a503d; font-size: .9rem; }
+    .result-head { margin: 0 0 24px; color: var(--muted); text-align: center; }
+    .result-name { margin: 0 0 28px; color: var(--pine); text-align: center; font-size: clamp(2rem, 8vw, 3rem); }
+    .result-box { padding: 20px; border-radius: 14px; background: #f1f4ed; }
+    .result-box + .result-box { margin-top: 14px; }
+    .result-label { margin: 0 0 6px; color: var(--muted); font-size: .92rem; }
+    .result-value { margin: 0; color: var(--pine); font-size: 1.4rem; font-weight: 800; }
+    .color-line { display: flex; align-items: center; gap: 12px; }
+    .color-dot { width: 24px; height: 24px; border: 2px solid #00000017; border-radius: 50%; box-shadow: 0 2px 6px #00000020; }
+    .result-foot { margin: 24px 0 0; color: var(--muted); text-align: center; font-size: .92rem; }
+    .footer { margin-top: 24px; color: #e8eee8; text-align: center; font-size: .85rem; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 480px) {
+      body { padding: 34px 14px; }
+      .link-row { grid-template-columns: 1fr; }
+      .copy { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="brand">A LITTLE HOLIDAY SURPRISE</p>
+    <h1>冬日交換計畫</h1>
+    <p class="subtitle">一份穿搭心意，一抹專屬色彩。<br>讓今年的聖誕節多一點驚喜。</p>
+
+    <section class="card" id="organizer-view">
+      <h2>主辦人｜產生專屬抽籤連結</h2>
+      <p class="intro">輸入 7 位朋友的名字，抽出每人要準備衣服的對象，以及送給大家的禮物顏色。名字只會在你的瀏覽器裡處理，不會上傳。</p>
+      <label for="names">朋友名單（每行一個名字）</label>
+      <textarea id="names" autocomplete="off" placeholder="例如：&#10;小安&#10;小美&#10;小明&#10;..."></textarea>
+      <p class="hint">衣服對象不會抽到自己；紅、黃、綠、藍、紫、黑、白各一人。</p>
+      <button class="primary" id="draw-button" type="button">抽籤並產生 7 個專屬連結</button>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <div class="links" id="links" aria-live="polite"></div>
+      <p class="share-warning" id="share-warning" hidden>請把每個人的連結私訊給本人，不要貼在群組。任何拿到連結的人都能查看該結果。</p>
+    </section>
+
+    <section class="card" id="result-view" hidden>
+      <p class="result-head">這是你的專屬聖誕抽籤結果</p>
+      <h2 class="result-name" id="result-name"></h2>
+      <div class="result-box">
+        <p class="result-label">請幫這位朋友準備一套衣服</p>
+        <p class="result-value" id="outfit-name"></p>
+      </div>
+      <div class="result-box">
+        <p class="result-label">請準備這個顏色的禮物給每一位朋友</p>
+        <div class="color-line">
+          <span class="color-dot" id="color-dot" aria-hidden="true"></span>
+          <p class="result-value" id="color-name"></p>
+        </div>
+      </div>
+      <p class="result-foot">噓——把驚喜留到聖誕節！</p>
+    </section>
+    <p class="footer">聖誕快樂，願交換的心意剛剛好。</p>
+  </main>
+
+  <script>
+    const palette = [
+      { name: "紅", hex: "#c83e49" },
+      { name: "黃", hex: "#e5bd42" },
+      { name: "綠", hex: "#4b8b5a" },
+      { name: "藍", hex: "#4d83bd" },
+      { name: "紫", hex: "#8061a8" },
+      { name: "黑", hex: "#303438" },
+      { name: "白", hex: "#ffffff" }
+    ];
+
+    function randomIndex(max) {
+      const range = 0x100000000;
+      const limit = Math.floor(range / max) * max;
+      const value = new Uint32Array(1);
+      do {
+        crypto.getRandomValues(value);
+      } while (value[0] >= limit);
+      return value[0] % max;
+    }
+
+    function shuffled(items) {
+      const result = items.slice();
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = randomIndex(i + 1);
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+      return result;
+    }
+
+    function makeDerangement(names) {
+      let recipients;
+      do {
+        recipients = shuffled(names);
+      } while (recipients.some((name, i) => name === names[i]));
+      return recipients;
+    }
+
+    function encodeResult(result) {
+      const bytes = new TextEncoder().encode(JSON.stringify(result));
+      let binary = "";
+      for (const byte of bytes) binary += String.fromCharCode(byte);
+      return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    }
+
+    function decodeResult(token) {
+      const base64 = token.replace(/-/g, "+").replace(/_/g, "/");
+      const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
+      const binary = atob(padded);
+      const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function showResult(token) {
+      try {
+        const result = decodeResult(token);
+        const color = palette.find(item => item.name === result.color);
+        if (
+          !result ||
+          typeof result.name !== "string" ||
+          typeof result.outfit !== "string" ||
+          !color
+        ) throw new Error("Invalid result");
+
+        document.getElementById("organizer-view").hidden = true;
+        document.getElementById("result-view").hidden = false;
+        document.getElementById("result-name").textContent = result.name;
+        document.getElementById("outfit-name").textContent = result.outfit;
+        document.getElementById("color-name").textContent = color.name;
+        document.getElementById("color-dot").style.backgroundColor = color.hex;
+        document.title = `${result.name} 的聖誕抽籤結果`;
+      } catch {
+        document.getElementById("organizer-view").hidden = false;
+        document.getElementById("status").textContent = "這個連結似乎不完整，請向主辦人索取正確的專屬連結。";
+      }
+    }
+
+    function createLinks() {
+      const status = document.getElementById("status");
+      const names = document.getElementById("names").value
+        .split(/\r?\n/)
+        .map(name => name.trim())
+        .filter(Boolean);
+
+      if (names.length !== 7 || new Set(names).size !== 7) {
+        status.textContent = "請輸入 7 個不重複的名字，每行一個。";
+        document.getElementById("links").replaceChildren();
+        document.getElementById("share-warning").hidden = true;
+        return;
+      }
+
+      const outfitRecipients = makeDerangement(names);
+      const colors = shuffled(palette.map(item => item.name));
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const fragment = window.location.hash;
+      const links = names.map((name, index) => {
+        const token = encodeResult({
+          name,
+          outfit: outfitRecipients[index],
+          color: colors[index]
+        });
+        return { name, url: `${baseUrl}#r=${token}` };
+      });
+
+      const container = document.getElementById("links");
+      container.replaceChildren();
+      for (const item of links) {
+        const row = document.createElement("div");
+        row.className = "link-row";
+        const details = document.createElement("div");
+        const name = document.createElement("div");
+        name.className = "link-name";
+        name.textContent = item.name;
+        const note = document.createElement("div");
+        note.className = "link-note";
+        note.textContent = "專屬連結已準備好";
+        details.append(name, note);
+
+        const button = document.createElement("button");
+        button.className = "copy";
+        button.type = "button";
+        button.textContent = "複製專屬連結";
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(item.url);
+            button.textContent = "已複製";
+            window.setTimeout(() => { button.textContent = "複製專屬連結"; }, 1800);
+          } catch {
+            const input = document.createElement("input");
+            input.value = item.url;
+            input.setAttribute("readonly", "");
+            document.body.append(input);
+            input.select();
+            document.execCommand("copy");
+            input.remove();
+            button.textContent = "已複製";
+            window.setTimeout(() => { button.textContent = "複製專屬連結"; }, 1800);
+          }
+        });
+
+        row.append(details, button);
+        container.append(row);
+      }
+      status.textContent = "抽籤完成！每種顏色各一人，衣服對象也不會抽到自己。";
+      document.getElementById("share-warning").hidden = false;
+      window.history.replaceState(null, "", `${baseUrl}${fragment}`);
+    }
+
+    const token = new URLSearchParams(window.location.hash.slice(1)).get("r");
+    if (token) showResult(token);
+    document.getElementById("draw-button").addEventListener("click", createLinks);
+  </script>
+</body>
+</html>
